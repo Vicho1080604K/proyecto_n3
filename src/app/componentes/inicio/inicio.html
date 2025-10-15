@@ -1,0 +1,29 @@
+<h2>Registro de usuario</h2>
+
+<form [formGroup]="usuarioform" (ngSubmit)="enviar()" class="formulario">
+    <label>Nombre</label>
+    <input type="text" formControlName="nombre" placeholder="Ingrse su nombre">
+    <div ngIf="usuarioform.get('nombre')?.invalid && usuarioform.get('nombre')?.touched">
+        <small>Es obligatorio un nombre</small>
+    </div>
+
+    <label>Apellido</label>
+    <input type="text" formControlName="apellido" placeholder="Ingrese su apellido">
+    <div ngIf="usuarioform.get('apellido')?.invalid && usuarioform.get('apellido')?.touched">
+        <small>Es obligatorio un apellido</small>
+    </div>
+
+    <label>Correo</label>
+    <input type="text" formControlName="correo" placeholder="correo@example.com">
+    <div ngIf="usuarioform.get('correo')?.invalid && usuarioform.get('correo')?.touched">
+        <small>Es obligatiorio un correo</small>
+    </div>
+
+    <label>Teléfono</label>
+    <input type="text" formControlName="teléfono" placeholder="Ingrese su teléfono">
+    <div ngIf="usuarioform.get('teléfono')?.invalid && usuarioform.get('teléfono')?.touched">
+        <small>Es obligatorio un teléfono</small>
+    </div>
+
+    <button type="submit" [disabled]="usuarioform.invalid" class="btn btn-success">Enviar</button> 
+</form>
